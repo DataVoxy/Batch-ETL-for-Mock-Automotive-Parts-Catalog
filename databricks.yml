@@ -1,0 +1,13 @@
+﻿bundle:
+  name: automotive-parts-etl-demo
+
+include:
+  - resources/jobs/*.yml
+
+targets:
+  dev:
+    default: true
+  prod:
+    variables:
+      catalog: main
+      schema: parts_demo

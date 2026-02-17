@@ -1,0 +1,21 @@
+﻿resources:
+  jobs:
+    automotive_parts_etl:
+      name: Automotive Parts ETL - Prod
+      tasks:
+        - task_key: etl_transform
+          notebook_task:
+            notebook_path: ./src/notebooks/etl_pipeline
+          job_cluster_key: etl_cluster
+      job_clusters:
+        - job_cluster_key: etl_cluster
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: i3.xlarge
+            enable_photon: true
+            autoscale:
+              min_workers: 2
+              max_workers: 12
+            autotermination_minutes: 30
+            spark_conf:
+              spark.sql.shuffle.partitions: "400"
